@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Digital Ghost
 
-## Getting Started
+A privacy agent that shows what the internet knows about you, explains the risk, and gives you a prioritized fix list.
 
-First, run the development server:
+## How it works
+1. You verify you own an email (demo mode shows the code on screen; wire up an email provider for real use).
+2. A Claude agent calls tools: breach lookup (Have I Been Pwned), username enumeration, web search (Brave), and a data broker list with opt-out links.
+3. Findings stream to the UI as they arrive. A risk engine scores exposure and builds an action plan.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Privacy by design
+Self-lookup only, verified email required, nothing persisted (in-memory session only).
+
+## Run
 ```
+npm install
+cp .env.example .env.local   # add keys, or leave blank for demo mode
+npm run dev
+```
+Open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo mode
+No keys needed. Missing `ANTHROPIC_API_KEY` runs a scripted scan, missing `HIBP_API_KEY` and `BRAVE_API_KEY` return realistic sample data.
